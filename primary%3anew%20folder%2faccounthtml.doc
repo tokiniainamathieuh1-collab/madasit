@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - OI Javascrkpt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            width: 400px;
+            padding: 40px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .header .oi {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #ff4444;
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            font-size: 14px;
+            user-select: none;
+        }
+
+        .toggle-password:hover {
+            color: #667eea;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .remember input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .forgot {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+        .btn-connexion {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-connexion:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-connexion:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.info {
+            display: block;
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 5px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>OI Javascrkpt</h1>
+            <p class="oi">Open Innovation</p>
+            <p>Connectez-vous à votre espace</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email ou nom d'utilisateur</label>
+                <input type="email" id="email" name="email" placeholder="exemple@email.com" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" placeholder="••••••••">
+                    <span class="toggle-password" onclick="togglePassword()">👁️</span>
+                </div>
+            </div>
+
+            <div class="remember-forgot">
+                <label class="remember">
+                    <input type="checkbox" id="remember"> Se souvenir de moi
+                </label>
+                <a href="#" class="forgot">Mot de passe oublié ?</a>
+            </div>
+
+            <button type="submit" class="btn-connexion" id="submitBtn">
+                <span id="btnText">Se connecter</span>
+                <span id="btnLoader" class="loading hidden"></span>
+            </button>
+
+            <div class="message" id="message"></div>
+        </form>
+
+        <div class="footer">
+            <p>Pas encore de compte ? <a href="#">Inscrivez-vous</a></p>
+            <p style="margin-top: 5px;">&copy; 2024 OI Javascrkpt. Tous droits réservés.</p>
+        </div>
+    </div>
+
+    <script>
+        // Données de test (simulées)
+        const VALID_CREDENTIALS = {
+            email: 'admin@oi-javascrkpt.com',
+            password: 'password123'
+        };
+
+        // Éléments du DOM
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const messageDiv = document.getElementById('message');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+
+        // Fonction pour afficher/masquer le mot de passe
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.textContent = '🔒';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.textContent = '👁️';
+            }
+        }
+
+        // Fonction pour afficher les messages
+        function showMessage(message, type) {
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+        }
+
+        // Fonction pour réinitialiser les erreurs
+        function resetErrors() {
+            emailInput.classList.remove('error');
+            passwordInput.classList.remove('error');
+        }
+
+        // Fonction pour valider l'email
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Fonction pour gérer le chargement
+        function setLoading(isLoading) {
+            if (isLoading) {
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+                submitBtn.disabled = true;
+            } else {
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Gestionnaire de soumission du formulaire
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            resetErrors();
+
+            // Récupération des valeurs
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const remember = document.getElementById('remember').checked;
+
+            // Validation
+            let isValid = true;
+
+            if (!email) {
+                emailInput.classList.add('error');
+                showMessage('Veuillez saisir votre email', 'error');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                emailInput.classList.add('error');
+                showMessage('Veuillez saisir un email valide', 'error');
+                isValid = false;
+            }
+
+            if (!password) {
+                passwordInput.classList.add('error');
+                showMessage('Veuillez saisir votre mot de passe', 'error');
+                isValid = false;
+            } else if (password.length < 6) {
+                passwordInput.classList.add('error');
+                showMessage('Le mot de passe doit contenir au moins 6 caractères', 'error');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Simulation de connexion
+            setLoading(true);
+            showMessage('Tentative de connexion en cours...', 'info');
+
+            try {
+                // Simulation d'un délai réseau
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Vérification des identifiants
+                if (email === VALID_CREDENTIALS.email && password === VALID_CREDENTIALS.password) {
+                    showMessage('Connexion réussie ! Redirection en cours...', 'success');
+                    
+                    // Simuler une redirection
+                    setTimeout(() => {
+                        alert('Bienvenue sur OI Javascrkpt !\n(Redirection simulée)');
+                        // window.location.href = '/dashboard'; // Décommentez pour la vraie redirection
+                    }, 1000);
+                } else {
+                    showMessage('Email ou mot de passe incorrect', 'error');
+                    emailInput.classList.add('error');
+                    passwordInput.classList.add('error');
+                }
+            } catch (error) {
+                showMessage('Une erreur est survenue. Veuillez réessayer.', 'error');
+                console.error('Erreur:', error);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Validation en temps réel
+        emailInput.addEventListener('input', function() {
+            this.classList.remove('error');
+            messageDiv.style.display = 'none';
+        });
+
+        passwordInput.addEventListener('input', function() {
+            this.classList.remove('error');
+            messageDiv.style.display = 'none';
+        });
+
+        // Effet de focus sur les inputs
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.borderColor = '#667eea';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.borderColor = '#e0e0e0';
+            });
+        });
+
+        // Gestionnaire pour le lien "Mot de passe oublié"
+        document.querySelector('.forgot').addEventListener('click', function(e) {
+            e.preventDefault();
+            showMessage('Fonctionnalité de récupération de mot de passe (simulée)', 'info');
+        });
+
+        // Gestionnaire pour le lien d'inscription
+        document.querySelector('.footer a').addEventListener('click', function(e) {
+            e.preventDefault();
+            showMessage('Page d\'inscription (simulée)', 'info');
+        });
+
+        // Auto-remplissage pour la démo (optionnel)
+        window.addEventListener('load', function() {
+            // Décommentez pour auto-remplir les champs de test
+            // emailInput.value = 'admin@oi-javascrkpt.com';
+            // passwordInput.value = 'password123';
+        });
+    </script>
+</body>
+</html>
